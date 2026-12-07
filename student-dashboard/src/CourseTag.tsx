@@ -1,4 +1,4 @@
-
+import PropTypes from 'prop-types'
 import './App.css'
 
 interface courseTagProps {
@@ -6,9 +6,13 @@ interface courseTagProps {
     color: string;
 }
 
-
-export default function CourseTag({courseName, color}: courseTagProps){
+export default function CourseTag({ courseName, color }: courseTagProps) {
     return (
-        <span className="CourseTag" style={{backgroundColor: color}}>  {courseName}</span>
+        <span className="courseTag" style={{ backgroundColor: color }}>{courseName}</span>
     )
+}
+
+CourseTag.propTypes = {
+    courseName: PropTypes.string.isRequired,
+    color: PropTypes.string.isRequired
 }

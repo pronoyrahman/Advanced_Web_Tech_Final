@@ -1,6 +1,12 @@
 
-import CourseTag from './CourseTag'
-import StatBadge from './StatBadge'
+import img1 from "./img/1.jpeg";
+import img2 from "./img/2.jpeg";
+import img3 from "./img/3.jpeg";
+import img4 from "./img/4.jpeg";
+import img5 from "./img/5.jpeg";
+import DashboardHeader from "./DashboardHeader.tsx";
+import StatBadge from "./StatBadge.tsx";
+import StudentCard from "./StudentCard.tsx";
 import './App.css'
 
 export type studentObj = {
@@ -15,8 +21,8 @@ export type studentObj = {
 
 const student1: studentObj = {
     id: 1,
-    name: "John Doe",
-    avatar: "https://randomuser.me/api/portraits/men/1.jpg",
+    name: "Pronoy Rahman",
+    avatar: img1,
     gpa: 3.8,
     major: "Computer Science",
     credits: 120,
@@ -25,8 +31,8 @@ const student1: studentObj = {
 
 const student2: studentObj = {
     id: 2,
-    name: "Jane Smith",
-    avatar: "https://randomuser.me/api/portraits/women/2.jpg",
+    name: "Rahman ",
+    avatar: img2,
     gpa: 3.9,
     major: "Electrical Engineering",
     credits: 130,
@@ -35,8 +41,8 @@ const student2: studentObj = {
 
 const student3: studentObj = {
     id: 3,
-    name: "Alice Johnson",
-    avatar: "https://randomuser.me/api/portraits/women/3.jpg",
+    name: "Alice Smith",
+    avatar: img3,
     gpa: 3.7,
     major: "Mechanical Engineering",
     credits: 110,
@@ -45,30 +51,66 @@ const student3: studentObj = {
 
 const student4: studentObj = {
     id: 4,
-    name: "Bob Brown",
-    avatar: "https://randomuser.me/api/portraits/men/4.jpg",
+    name: "Jon doe",
+    avatar: img4,
     gpa: 3.6,
     major: "Civil Engineering",
     credits: 100,
     courses: ["CE401", "CE402", "CE403"]
 }
 
-const studentArr: studentObj[] = [student1, student2, student3, student4]
+const student5: studentObj = {
+    id: 2154390,
+    name: "Mehedi Hasan",
+    avatar: img5,
+    gpa: 2.89,
+    major: "Business Administration",
+    credits: 110,
+    courses: ["BA101", " BA102", "BA103",]
+}
+
+const studentArr: studentObj[] = [student1, student2, student3, student4, student5]
 
 
-export default function Home() {    
+export default function Home() {
+
+    let totalGpa = 0
+    let deansListCount = 0
+
+    for (const s of studentArr) {
+        totalGpa = totalGpa + s.gpa
+        if (s.gpa >= 3.75) {
+            deansListCount = deansListCount + 1
+        }
+    }
+
+    const avgGpa = totalGpa / studentArr.length
     return (
-        <div>
-            <h1>Student Dashboard</h1>
+        <div className="dashboard">
+            <DashboardHeader title="Student Dashboard" tagline="Grades, credits and courses of every student in one place"></DashboardHeader>
 
-            <CourseTag courseName="Computer Science" color="tomato"></CourseTag>
-            <CourseTag courseName="Electrical Engineering" color="hotpink"></CourseTag>
+            <section id="summary" className="summaryRow">
+                <StatBadge label="Total Students" value={studentArr.length}></StatBadge>
+                <StatBadge label="Average GPA" value={avgGpa.toFixed(2)}></StatBadge>
+                <StatBadge label="Dean's List" value={deansListCount}></StatBadge>
+            </section>
 
-            <StatBadge label="GPA :" value={3.8}></StatBadge>
-            <StatBadge label = "total Students: " value={studentArr.length}></StatBadge>
-
-
+            <section id="students" className="cardGrid">
+                {
+                    studentArr.map((s, index) => (
+                        <StudentCard
+                            key={index}
+                            id={s.id}
+                            name={s.name}
+                            avatar={s.avatar}
+                            gpa={s.gpa}
+                            major={s.major}
+                            credits={s.credits}
+                            courses={s.courses}
+                        ></StudentCard>
+                    ))
+                }
+            </section>
         </div>
-
-    )
+    );
 }
