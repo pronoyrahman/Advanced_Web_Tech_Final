@@ -3,13 +3,14 @@ import heroImg from './assets/hero.png'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import './App.css'
+import Home from './Home.tsx'
 
 function App() {
   const [count, setCount] = useState(0)
 
   return (
     <>
-      <h1>hello, this is my first lab task</h1>
+     <Home></Home>
     </>
   )
 }
