@@ -1,3 +1,5 @@
+
+
 .dashboard {
     max-width: 1200px;
     margin: 0 auto;
@@ -10,6 +12,32 @@
     padding: 32px;
     border-radius: 14px;
     margin-bottom: 24px;
+    overflow: hidden;
+}
+
+.dashboardHeader h1,
+.dashboardHeader p,
+.dashboardHeader nav {
+    animation: textIn 0.8s ease backwards;
+}
+
+.dashboardHeader p {
+    animation-delay: 0.3s;
+}
+
+.dashboardHeader nav {
+    animation-delay: 0.6s;
+}
+
+@keyframes textIn {
+    from {
+        opacity: 0;
+        transform: translateX(-40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
 }
 
 .dashboardTitle {
@@ -66,6 +94,14 @@
     border: 1px solid #e5e5e5;
     border-radius: 14px;
     padding: 18px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.studentCard:hover {
+    transform: translateY(-6px);
+    border-color: #a493e6;
+    box-shadow: 0 12px 28px rgba(97, 32, 202, 0.28);
 }
 
 .cardTop {
@@ -199,5 +235,33 @@
     .cardGrid {
         grid-template-columns: 1fr;
         gap: 16px;
+    }
+}
+
+.loadingBox {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 60px 0;
+    color: #666666;
+}
+
+.spinner {
+    width: 48px;
+    height: 48px;
+    border: 5px solid #e9d5ff;
+    border-top-color: #5b21b6;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+.loadingText {
+    margin-top: 14px;
+    font-weight: 600;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
     }
 }
