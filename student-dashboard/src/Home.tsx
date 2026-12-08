@@ -12,6 +12,8 @@ import DashboardHeader from "./DashboardHeader.tsx";
 import StatBadge from "./StatBadge.tsx";
 import StudentCard from "./StudentCard.tsx";
 import './App.css'
+import SearchBar from "./SearchBar.tsx";
+import SortControls from "./SortControls.tsx";
 
 export type studentObj = {
     id: number,
@@ -89,6 +91,9 @@ export default function Home() {
 
     let [students, setStudents] = useState<studentObj[]>([])
     let [loading, setLoading] = useState<boolean>(true)
+    let [query, setQuery] = useState<string>("")
+    let [favoriteIds, setFavoriteIds] = useState<number[]>([])
+    let [sortBy, setSortBy] = useState<string>("default")
 
     useEffect(() => {
         function loadStudents() {
@@ -102,6 +107,37 @@ export default function Home() {
             clearTimeout(timer)
         }
     }, [])
+
+    const searchText = query.toLowerCase()
+
+    const filteredStudents = students.filter((s) =>
+        s.name.toLowerCase().includes(searchText) || s.major.toLowerCase().includes(searchText)
+    )
+
+    const sortedStudents = [...filteredStudents]
+
+    if (sortBy === "name") {
+        sortedStudents.sort((a, b) => a.name.localeCompare(b.name))
+    } else if (sortBy === "gpa") {
+        sortedStudents.sort((a, b) => b.gpa - a.gpa)
+    }
+
+    useEffect(() => {
+        if (loading) {
+            document.title = "Dashboard — Loading..."
+        } else {
+            const count = filteredStudents.length
+            document.title = `Dashboard — ${count} ${count === 1 ? "Student" : "Students"}`
+        }
+    }, [loading, filteredStudents.length])
+
+    function toggleFavorite(id: number) {
+        if (favoriteIds.includes(id)) {
+            setFavoriteIds(favoriteIds.filter((favId) => favId !== id))
+        } else {
+            setFavoriteIds([...favoriteIds, id])
+        }
+    }
 
     let totalGpa = 0
     let deansListCount = 0
@@ -117,7 +153,11 @@ export default function Home() {
 
     return (
         <div className="dashboard">
-            <DashboardHeader title="Student Dashboard" tagline="Grades, credits and courses of every student in one place"></DashboardHeader>
+            <DashboardHeader
+                title="Student Dashboard"
+                tagline="Grades, credits and courses of every student in one place"
+                favoriteCount={favoriteIds.length}
+            ></DashboardHeader>
 
             {
                 (loading) ? (
@@ -130,22 +170,37 @@ export default function Home() {
                             <StatBadge label="Dean's List" value={deansListCount}></StatBadge>
                         </section>
 
-                        <section id="students" className="cardGrid">
-                            {
-                                students.map((s, index) => (
-                                    <StudentCard
-                                        key={index}
-                                        id={s.id}
-                                        name={s.name}
-                                        avatar={s.avatar}
-                                        gpa={s.gpa}
-                                        major={s.major}
-                                        credits={s.credits}
-                                        courses={s.courses}
-                                    ></StudentCard>
-                                ))
-                            }
+                        <section className="toolbar">
+                            <SearchBar query={query} onQueryChange={setQuery}></SearchBar>
+                            <SortControls sortBy={sortBy} onSortChange={setSortBy}></SortControls>
                         </section>
+
+                        <p className="resultInfo">Showing {sortedStudents.length} of {students.length} students</p>
+
+                        {
+                            (sortedStudents.length === 0) ? (
+                                <p className="emptyMessage">No student matches "{query}". Try another name or major.</p>
+                            ) : (
+                                <section id="students" className="cardGrid">
+                                    {
+                                        sortedStudents.map((s) => (
+                                            <StudentCard
+                                                key={s.id}
+                                                id={s.id}
+                                                name={s.name}
+                                                avatar={s.avatar}
+                                                gpa={s.gpa}
+                                                major={s.major}
+                                                credits={s.credits}
+                                                courses={s.courses}
+                                                isFavorite={favoriteIds.includes(s.id)}
+                                                onToggleFavorite={toggleFavorite}
+                                            ></StudentCard>
+                                        ))
+                                    }
+                                </section>
+                            )
+                        }
                     </>
                 )
             }
