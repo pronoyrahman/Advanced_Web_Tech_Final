@@ -1,14 +1,20 @@
-import { useState } from 'react'
 import './App.css'
-import Home from './Home.tsx'
+import Home from './Home'
+import ThemeProvider from './ThemeProvider'
+import StudentProvider from './StudentProvider'
 
 function App() {
-  const [count, setCount] = useState(0)
+
 
   return (
     <>
-     <Home></Home>
+      <ThemeProvider>
+        <StudentProvider>
+          <Home></Home>
+        </StudentProvider>
+      </ThemeProvider>
     </>
+
   )
 }
 
