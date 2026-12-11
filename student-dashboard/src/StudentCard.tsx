@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types'
-import { useState } from 'react'
+import { useContext, useState } from 'react'
+import { StudentContext } from './StudentContext.tsx'
 import CourseTag from './CourseTag.tsx'
 import StatBadge from './StatBadge.tsx'
 import './App.css'
@@ -13,25 +14,37 @@ interface studentCardProps {
     gpa: number,
     major: string,
     credits: number,
-    courses: string[],
-    isFavorite: boolean,
-    onToggleFavorite: (id: number) => void
+    courses: string[]
 }
 
-export default function StudentCard({ id, name, avatar, gpa, major, credits, courses, isFavorite, onToggleFavorite }: studentCardProps) {
+export default function StudentCard({ id, name, avatar, gpa, major, credits, courses }: studentCardProps) {
 
-    let [favorite, setFavorite] = useState<boolean>(isFavorite)
+    const { favoriteIds, toggleFavorite, removeStudent } = useContext(StudentContext)
+
+    const [favorite, setFavorite] = useState<boolean>(favoriteIds.includes(id))
 
     function handleFavorite() {
         setFavorite(!favorite)
-        onToggleFavorite(id)
+        toggleFavorite(id)
     }
+
+    function handleRemove() {
+        removeStudent(id)
+    }
+
+    const initials = name.split(" ").map((word) => word[0]).join("").slice(0, 2).toUpperCase()
 
     return (
         <div className="studentCard">
 
             <div className="cardTop">
-                <img className="studentAvatar" src={avatar} alt={name}></img>
+                {
+                    (avatar !== "") ? (
+                        <img className="studentAvatar" src={avatar} alt={name}></img>
+                    ) : (
+                        <div className="studentAvatar avatarInitials">{initials}</div>
+                    )
+                }
                 <div>
                     <h2 className="studentName">{name}</h2>
                     <p className="studentInfo">ID: {id}</p>
@@ -62,6 +75,8 @@ export default function StudentCard({ id, name, avatar, gpa, major, credits, cou
                     ))
                 }
             </div>
+
+            <button type="button" className="removeButton" onClick={handleRemove}>Remove Student</button>
         </div>
     );
 }
@@ -73,7 +88,5 @@ StudentCard.propTypes = {
     gpa: PropTypes.number.isRequired,
     major: PropTypes.string.isRequired,
     credits: PropTypes.number.isRequired,
-    courses: PropTypes.arrayOf(PropTypes.string).isRequired,
-    isFavorite: PropTypes.bool.isRequired,
-    onToggleFavorite: PropTypes.func.isRequired
+    courses: PropTypes.arrayOf(PropTypes.string).isRequired
 }

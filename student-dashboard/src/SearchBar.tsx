@@ -1,17 +1,14 @@
-
-import PropTypes from 'prop-types'
+import { useContext } from 'react'
 import type { ChangeEvent } from 'react'
+import { StudentContext } from './StudentContext.tsx'
 import './App.css'
 
-interface searchBarProps {
-    query: string,
-    onQueryChange: (value: string) => void
-}
+export default function SearchBar() {
 
-export default function SearchBar({ query, onQueryChange }: searchBarProps) {
+    const { query, setQuery } = useContext(StudentContext)
 
     function handleChange(e: ChangeEvent<HTMLInputElement>) {
-        onQueryChange(e.target.value)
+        setQuery(e.target.value)
     }
 
     return (
@@ -26,9 +23,4 @@ export default function SearchBar({ query, onQueryChange }: searchBarProps) {
             ></input>
         </div>
     );
-}
-
-SearchBar.propTypes = {
-    query: PropTypes.string.isRequired,
-    onQueryChange: PropTypes.func.isRequired
 }

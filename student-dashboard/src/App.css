@@ -396,3 +396,351 @@
         max-width: none;
     }
 }
+
+
+
+
+.favoriteCount {
+    margin-right: 8px;
+}
+
+.themeToggle {
+    display: inline-block;
+    margin-bottom: 8px;
+    padding: 8px 16px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    color: #5b21b6;
+    background-color: #ffffff;
+    border: 1px solid #ffffff;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.themeToggle:hover {
+    background-color: #f3e8ff;
+}
+
+.formCard {
+    background-color: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.formTitle {
+    margin: 0 0 16px 0;
+    font-family: "Bitter", Georgia, serif;
+    font-size: 22px;
+}
+
+.studentForm {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.formField {
+    display: flex;
+    flex-direction: column;
+}
+
+.formField label {
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.fullWidth {
+    grid-column: span 2;
+}
+
+.formInput {
+    width: 100%;
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 15px;
+    color: #222222;
+    background-color: #ffffff;
+    border: 1px solid #d4d4d4;
+    border-radius: 10px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.formInput:focus {
+    outline: none;
+    border-color: #5b21b6;
+    box-shadow: 0 0 0 3px #e9d5ff;
+}
+
+.inputError {
+    border-color: #dc2626;
+}
+
+.inputError:focus {
+    border-color: #dc2626;
+    box-shadow: 0 0 0 3px #fee2e2;
+}
+
+.errorText {
+    margin: 6px 0 0 0;
+    font-size: 13px;
+    color: #dc2626;
+}
+
+.submitButton {
+    justify-self: start;
+    padding: 12px 24px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    color: #ffffff;
+    background-color: #5b21b6;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.submitButton:hover {
+    background-color: #4c1d95;
+}
+
+.toast {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 10;
+    padding: 14px 20px;
+    font-weight: 600;
+    color: #ffffff;
+    background-color: #15803d;
+    border-radius: 10px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+    animation: toastIn 0.3s ease;
+}
+
+@keyframes toastIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.removeButton {
+    display: block;
+    width: 100%;
+    margin-top: 16px;
+    padding: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: #b91c1c;
+    background-color: #ffffff;
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.removeButton:hover {
+    color: #ffffff;
+    background-color: #b91c1c;
+}
+
+.avatarInitials {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Bitter", Georgia, serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #5b21b6;
+}
+
+body {
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body.dark {
+    background-color: #121214;
+    color: #ededed;
+}
+
+body.dark .dashboardHeader {
+    background-color: #3b0f7a;
+}
+
+body.dark .studentCard,
+body.dark .formCard,
+body.dark .emptyMessage,
+body.dark .statBadge {
+    background-color: #1c1c21;
+    border-color: #2e2e36;
+}
+
+body.dark .studentCard:hover {
+    border-color: #7c3aed;
+}
+
+body.dark .statRow .statBadge,
+body.dark .studentAvatar {
+    background-color: #2a2140;
+}
+
+body.dark .cardTop {
+    border-bottom-color: #2e2e36;
+}
+
+body.dark .statLabel,
+body.dark .studentInfo,
+body.dark .resultInfo,
+body.dark .sortLabel,
+body.dark .loadingBox,
+body.dark .emptyMessage {
+    color: #a1a1aa;
+}
+
+body.dark .statValue,
+body.dark .avatarInitials {
+    color: #c4b5fd;
+}
+
+body.dark .searchInput,
+body.dark .formInput {
+    color: #ededed;
+    background-color: #121214;
+    border-color: #3f3f46;
+}
+
+body.dark .searchInput:focus,
+body.dark .formInput:focus {
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 3px #3b2a63;
+}
+
+body.dark .inputError,
+body.dark .inputError:focus {
+    border-color: #ef4444;
+}
+
+body.dark .errorText {
+    color: #f87171;
+}
+
+body.dark .sortButton {
+    color: #c4b5fd;
+    background-color: #1c1c21;
+    border-color: #4c3a75;
+}
+
+body.dark .sortButton.active {
+    color: #ffffff;
+    background-color: #7c3aed;
+    border-color: #7c3aed;
+}
+
+body.dark .favoriteButton {
+    background-color: #1c1c21;
+    border-color: #3f3f46;
+}
+
+body.dark .favoriteButton.active {
+    color: #ffffff;
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+body.dark .removeButton {
+    color: #f87171;
+    background-color: #1c1c21;
+    border-color: #7f1d1d;
+}
+
+body.dark .removeButton:hover {
+    color: #ffffff;
+    background-color: #b91c1c;
+}
+
+body.dark .spinner {
+    border-color: #2a2140;
+    border-top-color: #a78bfa;
+}
+
+@media (max-width: 640px) {
+    .formCard {
+        padding: 18px;
+    }
+
+    .studentForm {
+        grid-template-columns: 1fr;
+    }
+
+    .fullWidth {
+        grid-column: auto;
+    }
+
+    .submitButton {
+        width: 100%;
+    }
+
+    .toast {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        text-align: center;
+    }
+}
+
+.imageRow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.avatarPreview {
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid #e5e5e5;
+}
+
+.fileInput {
+    font-family: inherit;
+    font-size: 14px;
+    color: #666666;
+}
+
+.fileInput::file-selector-button {
+    margin-right: 12px;
+    padding: 8px 14px;
+    font-family: inherit;
+    font-weight: 600;
+    color: #5b21b6;
+    background-color: #f3e8ff;
+    border: 1px solid #c4b5fd;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+body.dark .fileInput {
+    color: #a1a1aa;
+}
+
+body.dark .fileInput::file-selector-button {
+    color: #c4b5fd;
+    background-color: #2a2140;
+    border-color: #4c3a75;
+}
+
+body.dark .avatarPreview {
+    border-color: #2e2e36;
+}

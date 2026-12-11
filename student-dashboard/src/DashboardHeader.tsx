@@ -1,13 +1,19 @@
 import PropTypes from 'prop-types'
+import { useContext } from 'react'
+import { ThemeContext } from './ThemeContext.tsx'
+import { StudentContext } from './StudentContext.tsx'
 import './App.css'
 
 interface dashboardHeaderProps {
     title: string,
-    tagline: string,
-    favoriteCount: number
+    tagline: string
 }
 
-export default function DashboardHeader({ title, tagline, favoriteCount }: dashboardHeaderProps) {
+export default function DashboardHeader({ title, tagline }: dashboardHeaderProps) {
+
+    const { theme, toggleTheme } = useContext(ThemeContext)
+    const { favoriteIds } = useContext(StudentContext)
+
     return (
         <header className="dashboardHeader">
             <h1 className="dashboardTitle">{title}</h1>
@@ -15,9 +21,12 @@ export default function DashboardHeader({ title, tagline, favoriteCount }: dashb
 
             <nav className="dashboardNav">
                 <a href="#summary">Summary</a>
+                <a href="#add-student">Add Student</a>
                 <a href="#students">Students</a>
-                <a href="https://www.aiub.edu" target="_blank" rel="noreferrer">AIUB</a>
-                <span className="favoriteCount">★ Favorites: {favoriteCount}</span>
+                <span className="favoriteCount">★ Favorites: {favoriteIds.length}</span>
+                <button type="button" className="themeToggle" onClick={toggleTheme}>
+                    {theme === "light" ? "☾ Dark mode" : "☀ Light mode"}
+                </button>
             </nav>
         </header>
     );
@@ -25,6 +34,5 @@ export default function DashboardHeader({ title, tagline, favoriteCount }: dashb
 
 DashboardHeader.propTypes = {
     title: PropTypes.string.isRequired,
-    tagline: PropTypes.string.isRequired,
-    favoriteCount: PropTypes.number.isRequired
+    tagline: PropTypes.string.isRequired
 }
